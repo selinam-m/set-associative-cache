@@ -1,8 +1,8 @@
-`timescale 1ns / 1ps
+﻿`timescale 1ns / 1ps
 
 
 
-module cache_direct #(
+module cache_nway #(
     parameter ADDR_WIDTH = 32,
     parameter DATA_WIDTH = 32,
     parameter LINE_WORDS = 4,

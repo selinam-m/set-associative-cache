@@ -1,4 +1,4 @@
-`timescale 1ns / 1ps
+﻿`timescale 1ns / 1ps
 
 module tb_cache_trace;
     localparam ADDR_WIDTH = 32;
@@ -28,7 +28,7 @@ module tb_cache_trace;
     wire [31:0] load_hit_count, load_miss_count;
     wire [31:0] store_hit_count, store_miss_count, writeback_count;
 
-    cache_direct #(
+    cache_nway #(
         .ADDR_WIDTH(ADDR_WIDTH), .DATA_WIDTH(DATA_WIDTH),
         .LINE_WORDS(LINE_WORDS), .NUM_SETS(NUM_SETS), .NUM_WAYS(NUM_WAYS)
     ) u_cache (
@@ -121,9 +121,9 @@ module tb_cache_trace;
 
     initial begin
         if (!$value$plusargs("TRACE=%s", trace_path))
-            trace_path = "C:/Users/morte/set-associative-cache/model/trace.hex";
+            trace_path = "../model/trace.hex";
         if (!$value$plusargs("EXPECTED=%s", expected_path))
-            expected_path = "C:/Users/morte/set-associative-cache/model/expected.hex";
+            expected_path = "../model/expected.hex";
 
         for (i = 0; i < MEM_WORDS; i = i + 1) ref_mem[i] = i;
         for (i = 0; i < 3*MAX_OPS; i = i + 1) trace[i] = 32'hxxxx_xxxx;

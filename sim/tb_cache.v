@@ -1,4 +1,4 @@
-`timescale 1ns / 1ps
+﻿`timescale 1ns / 1ps
 
 
 
@@ -32,7 +32,7 @@ module tb_cache;
     wire [31:0] store_hit_count, store_miss_count, writeback_count;
 
 
-    cache_direct #(
+    cache_nway #(
         .ADDR_WIDTH(ADDR_WIDTH), .DATA_WIDTH(DATA_WIDTH),
         .LINE_WORDS(LINE_WORDS), .NUM_SETS(NUM_SETS), .NUM_WAYS(NUM_WAYS)
     ) u_cache (
